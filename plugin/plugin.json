@@ -1,0 +1,30 @@
+{
+  "id": "qfaults",
+  "name": "USGS Quaternary Faults",
+  "version": "0.1.0",
+  "description": "Add the USGS Quaternary Fault and Fold Database, styled like the USGS web map, and refresh it to newer data.",
+  "author": "asarmy",
+  "homepage": "https://github.com/asarmy/rustgis-qfaults",
+  "license": "MIT",
+  "runtime": "process",
+  "python": { "version": "3.12", "requirements": "requirements.txt" },
+  "run": ["python", "main.py"],
+  "minRustgisVersion": "0.14.0",
+  "permissions": ["edit", "network"],
+  "commands": [
+    {
+      "id": "add",
+      "label": "Add\nFaults",
+      "help": "Add the USGS Quaternary faults to the map.",
+      "icon": "line_layer",
+      "params": "{\"url\"?: web address of the data, holding latest.json}"
+    },
+    {
+      "id": "refresh",
+      "label": "Refresh\nFaults",
+      "help": "Move the fault layers to newer data, keeping their style, filters and place.",
+      "icon": "update",
+      "params": "{\"url\"?: web address of the data, holding latest.json}"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+name: Update data
+
+on:
+  schedule:
+    - cron: "17 12 * * 1" # Mondays, 12:17 UTC
+  workflow_dispatch:
+    inputs:
+      test_change:
+        description: Rehearse the pull request on a test branch
+        type: boolean
+        default: false
+
+# One run at a time; a run under way is never cancelled.
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    name: Check USGS
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: prefix-dev/setup-pixi@v0.11.4
+        with:
+          pixi-version: v0.87.0
+          environments: pipeline
+      - name: Download, validate and version the data
+        run: pixi run -e pipeline pipeline update-data
+      - name: Warn when the data grows large
+        run: |
+          size=$(du -sm data | cut -f1)
+          if [ "$size" -gt 1024 ]; then
+            echo "::warning::data/ is ${size} MB: time to reconsider how it is hosted"
+          fi
+      - name: Publish the result
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TEST_CHANGE: ${{ inputs.test_change || false }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          scripts/publish_check.sh

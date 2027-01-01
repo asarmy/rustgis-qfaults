@@ -1,0 +1,21 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests", "plugin"]
+
+[tool.ruff]
+line-length = 99
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N"]
+
+# Files from the RustGIS plugin template keep its 160-column style.
+[tool.ruff.lint.per-file-ignores]
+"plugin/rustgis_plugin.py" = ["E501"]
+"scripts/*.py" = ["E501"]
+"tests/fake_rustgis.py" = ["E501"]
+"tests/test_plugin.py" = ["E501"]
+"tests/test_sdk.py" = ["E501"]
+
+[tool.ruff.format]
+exclude = ["plugin/rustgis_plugin.py", "scripts/*.py", "tests/fake_rustgis.py", "tests/test_plugin.py", "tests/test_sdk.py"]

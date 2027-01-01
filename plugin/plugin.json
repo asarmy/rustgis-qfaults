@@ -23,7 +23,7 @@
       "id": "refresh",
       "label": "Refresh\nFaults",
       "help": "Move the fault layers to newer data, keeping their style, filters and place.",
-      "icon": "update",
+      "icon": "reload",
       "params": "{\"url\"?: web address of the data, holding latest.json}"
     }
   ]

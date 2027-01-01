@@ -1,13 +1,11 @@
 {
  "format": 1,
  "data_version": "poc-v2",
- "switch_scale": 2000000,
  "layers": [
   {
    "key": "areas",
    "file": "areas.parquet",
    "uid_prefix": "3:",
-   "swaps_with_tiles": false,
    "symbology": {
     "field": "age",
     "classes": [
@@ -43,7 +41,6 @@
    "key": "offshore",
    "file": "offshore.parquet",
    "uid_prefix": "2:",
-   "swaps_with_tiles": false,
    "symbology": {
     "expression": "FLT_AGE || ',' || LINE_TYPE",
     "classes": [
@@ -150,7 +147,6 @@
    "key": "faults",
    "file": "faults.parquet",
    "uid_prefix": "5:",
-   "swaps_with_tiles": true,
    "symbology": {
     "field": "symbology",
     "classes": [
@@ -411,216 +407,5 @@
     ]
    }
   }
- ],
- "tiles": {
-  "file": "qfaults.pmtiles",
-  "style_layers": [
-   {
-    "id": "faults-solid-2.0",
-    "type": "line",
-    "source-layer": "faults",
-    "filter": [
-     "in",
-     [
-      "get",
-      "symbology"
-     ],
-     [
-      "literal",
-      [
-       "historic Well Constrained",
-       "latest Quaternary Well Constrained",
-       "late Quaternary Well Constrained",
-       "middle and late Quaternary Well Constrained",
-       "undifferentiated Quaternary Well Constrained",
-       "unspecified Well Constrained",
-       "class B Well Constrained",
-       "Late Quaternary Well Constrained"
-      ]
-     ]
-    ],
-    "layout": {
-     "line-cap": "butt"
-    },
-    "paint": {
-     "line-color": [
-      "match",
-      [
-       "get",
-       "symbology"
-      ],
-      "historic Well Constrained",
-      "rgba(255,0,0,1.0)",
-      "latest Quaternary Well Constrained",
-      "rgba(255,170,0,1.0)",
-      "late Quaternary Well Constrained",
-      "rgba(85,255,0,1.0)",
-      "middle and late Quaternary Well Constrained",
-      "rgba(0,0,255,1.0)",
-      "undifferentiated Quaternary Well Constrained",
-      "rgba(0,0,0,1.0)",
-      "unspecified Well Constrained",
-      "rgba(255,255,0,1.0)",
-      "class B Well Constrained",
-      "rgba(156,156,156,1.0)",
-      "Late Quaternary Well Constrained",
-      "rgba(85,255,0,1.0)",
-      "rgba(0,0,0,0)"
-     ],
-     "line-width": 2.0
-    },
-    "maxzoom": 7.07
-   },
-   {
-    "id": "faults-dashed-2.0",
-    "type": "line",
-    "source-layer": "faults",
-    "filter": [
-     "in",
-     [
-      "get",
-      "symbology"
-     ],
-     [
-      "literal",
-      [
-       "historic Moderately Constrained",
-       "latest Quaternary Moderately Constrained",
-       "late Quaternary Moderately Constrained",
-       "middle and late Quaternary Moderately Constrained",
-       "undifferentiated Quaternary Moderately Constrained",
-       "unspecified Moderately Constrained",
-       "class B Moderately Constrained"
-      ]
-     ]
-    ],
-    "layout": {
-     "line-cap": "butt"
-    },
-    "paint": {
-     "line-color": [
-      "match",
-      [
-       "get",
-       "symbology"
-      ],
-      "historic Moderately Constrained",
-      "rgba(255,0,0,1.0)",
-      "latest Quaternary Moderately Constrained",
-      "rgba(255,170,0,1.0)",
-      "late Quaternary Moderately Constrained",
-      "rgba(85,255,0,1.0)",
-      "middle and late Quaternary Moderately Constrained",
-      "rgba(0,0,255,1.0)",
-      "undifferentiated Quaternary Moderately Constrained",
-      "rgba(0,0,0,1.0)",
-      "unspecified Moderately Constrained",
-      "rgba(255,255,0,1.0)",
-      "class B Moderately Constrained",
-      "rgba(156,156,156,1.0)",
-      "rgba(0,0,0,0)"
-     ],
-     "line-width": 2.0,
-     "line-dasharray": [
-      4,
-      3
-     ]
-    },
-    "maxzoom": 7.07
-   },
-   {
-    "id": "faults-dotted-3.0",
-    "type": "line",
-    "source-layer": "faults",
-    "filter": [
-     "in",
-     [
-      "get",
-      "symbology"
-     ],
-     [
-      "literal",
-      [
-       "historic Inferred",
-       "latest Quaternary Inferred",
-       "late Quaternary Inferred",
-       "middle and late Quaternary Inferred",
-       "undifferentiated Quaternary Inferred"
-      ]
-     ]
-    ],
-    "layout": {
-     "line-cap": "round"
-    },
-    "paint": {
-     "line-color": [
-      "match",
-      [
-       "get",
-       "symbology"
-      ],
-      "historic Inferred",
-      "rgba(255,0,0,1.0)",
-      "latest Quaternary Inferred",
-      "rgba(255,157,0,1.0)",
-      "late Quaternary Inferred",
-      "rgba(0,255,0,1.0)",
-      "middle and late Quaternary Inferred",
-      "rgba(14,78,181,1.0)",
-      "undifferentiated Quaternary Inferred",
-      "rgba(51,51,51,1.0)",
-      "rgba(0,0,0,0)"
-     ],
-     "line-width": 3.0,
-     "line-dasharray": [
-      0.01,
-      3.0
-     ]
-    },
-    "maxzoom": 7.07
-   },
-   {
-    "id": "faults-dotted-5.33",
-    "type": "line",
-    "source-layer": "faults",
-    "filter": [
-     "in",
-     [
-      "get",
-      "symbology"
-     ],
-     [
-      "literal",
-      [
-       "unspecified Inferred",
-       "class B Inferred"
-      ]
-     ]
-    ],
-    "layout": {
-     "line-cap": "round"
-    },
-    "paint": {
-     "line-color": [
-      "match",
-      [
-       "get",
-       "symbology"
-      ],
-      "unspecified Inferred",
-      "rgba(255,255,0,1.0)",
-      "class B Inferred",
-      "rgba(173,173,173,1.0)",
-      "rgba(0,0,0,0)"
-     ],
-     "line-width": 5.33,
-     "line-dasharray": [
-      0.01,
-      3.0
-     ]
-    },
-    "maxzoom": 7.07
-   }
-  ]
- }
+ ]
 }

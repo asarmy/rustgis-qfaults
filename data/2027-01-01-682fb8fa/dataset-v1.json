@@ -1,0 +1,417 @@
+{
+ "format": 1,
+ "data_version": "2027-01-01-682fb8fa",
+ "layers": [
+  {
+   "key": "areas",
+   "file": "areas.parquet",
+   "uid_prefix": "3:",
+   "symbology": {
+    "field": "age",
+    "classes": [
+     {
+      "value": "Class B",
+      "color": "#00000040",
+      "outline": "#000000ff"
+     },
+     {
+      "value": "historic",
+      "color": "#ff000040",
+      "outline": "#000000ff"
+     },
+     {
+      "value": "late Quaternary",
+      "color": "#00ff0040",
+      "outline": "#000000ff"
+     },
+     {
+      "value": "latest Quaternary",
+      "color": "#fa9a0040",
+      "outline": "#000000ff"
+     },
+     {
+      "value": "middle and late Quaternary",
+      "color": "#0000ff40",
+      "outline": "#000000ff"
+     }
+    ]
+   },
+   "features": 37,
+   "sha256": "111abe69b4c2fdd4e983371242624d97a320b298ea2970662db549b0fed8c5a1"
+  },
+  {
+   "key": "offshore",
+   "file": "offshore.parquet",
+   "uid_prefix": "2:",
+   "symbology": {
+    "expression": "FLT_AGE || ',' || LINE_TYPE",
+    "classes": [
+     {
+      "value": "historic,Accurately Located",
+      "color": "#ff0000ff",
+      "stroke": {
+       "color": "#ff0000ff",
+       "width": 2.0,
+       "cap": "flat"
+      }
+     },
+     {
+      "value": "historic,Approximately Located",
+      "color": "#ff0000ff",
+      "stroke": {
+       "color": "#ff0000ff",
+       "width": 2.0,
+       "cap": "flat",
+       "dash": [
+        8.0,
+        6.0
+       ]
+      }
+     },
+     {
+      "value": "latest Quaternary,Accurately Located",
+      "color": "#ffaa00ff",
+      "stroke": {
+       "color": "#ffaa00ff",
+       "width": 2.0,
+       "cap": "flat"
+      }
+     },
+     {
+      "value": "latest Quaternary,Approximately Located",
+      "color": "#ffaa00ff",
+      "stroke": {
+       "color": "#ffaa00ff",
+       "width": 2.0,
+       "cap": "flat",
+       "dash": [
+        8.0,
+        6.0
+       ]
+      }
+     },
+     {
+      "value": "latest Quaternary,Inferred",
+      "color": "#00000000"
+     },
+     {
+      "value": "late Quaternary,Accurately Located",
+      "color": "#55ff00ff",
+      "stroke": {
+       "color": "#55ff00ff",
+       "width": 2.0,
+       "cap": "flat"
+      }
+     },
+     {
+      "value": "late Quaternary,Approximately Located",
+      "color": "#55ff00ff",
+      "stroke": {
+       "color": "#55ff00ff",
+       "width": 2.0,
+       "cap": "flat",
+       "dash": [
+        8.0,
+        6.0
+       ]
+      }
+     },
+     {
+      "value": "undifferentiated Quaternary,Accurately Located",
+      "color": "#000000ff",
+      "stroke": {
+       "color": "#000000ff",
+       "width": 2.0,
+       "cap": "flat"
+      }
+     },
+     {
+      "value": "undifferentiated Quaternary,Approximately Located",
+      "color": "#000000ff",
+      "stroke": {
+       "color": "#000000ff",
+       "width": 2.0,
+       "cap": "flat",
+       "dash": [
+        8.0,
+        6.0
+       ]
+      }
+     },
+     {
+      "value": "undifferentiated Quaternary,unspecified",
+      "color": "#00000000"
+     }
+    ]
+   },
+   "features": 1093,
+   "sha256": "6ff51231220dc27b1a57014a375d7fb2bfd862bed5b2c14ca5159f63bdbb10d6"
+  },
+  {
+   "key": "faults",
+   "file": "faults.parquet",
+   "uid_prefix": "5:",
+   "symbology": {
+    "field": "symbology",
+    "classes": [
+     {
+      "value": "historic Well Constrained",
+      "color": "#ff0000ff",
+      "stroke": {
+       "color": "#ff0000ff",
+       "width": 2.0,
+       "cap": "flat"
+      }
+     },
+     {
+      "value": "historic Moderately Constrained",
+      "color": "#ff0000ff",
+      "stroke": {
+       "color": "#ff0000ff",
+       "width": 2.0,
+       "cap": "flat",
+       "dash": [
+        8.0,
+        6.0
+       ]
+      }
+     },
+     {
+      "value": "historic Inferred",
+      "color": "#ff0000ff",
+      "stroke": {
+       "color": "#ff0000ff",
+       "width": 3.0,
+       "markers": {
+        "mark": "circle",
+        "size": 3.0,
+        "interval": 9.0
+       }
+      }
+     },
+     {
+      "value": "latest Quaternary Well Constrained",
+      "color": "#ffaa00ff",
+      "stroke": {
+       "color": "#ffaa00ff",
+       "width": 2.0,
+       "cap": "flat"
+      }
+     },
+     {
+      "value": "latest Quaternary Moderately Constrained",
+      "color": "#ffaa00ff",
+      "stroke": {
+       "color": "#ffaa00ff",
+       "width": 2.0,
+       "cap": "flat",
+       "dash": [
+        8.0,
+        6.0
+       ]
+      }
+     },
+     {
+      "value": "latest Quaternary Inferred",
+      "color": "#ff9d00ff",
+      "stroke": {
+       "color": "#ff9d00ff",
+       "width": 3.0,
+       "markers": {
+        "mark": "circle",
+        "size": 3.0,
+        "interval": 9.0
+       }
+      }
+     },
+     {
+      "value": "late Quaternary Well Constrained",
+      "color": "#55ff00ff",
+      "stroke": {
+       "color": "#55ff00ff",
+       "width": 2.0,
+       "cap": "flat"
+      }
+     },
+     {
+      "value": "late Quaternary Moderately Constrained",
+      "color": "#55ff00ff",
+      "stroke": {
+       "color": "#55ff00ff",
+       "width": 2.0,
+       "cap": "flat",
+       "dash": [
+        8.0,
+        6.0
+       ]
+      }
+     },
+     {
+      "value": "late Quaternary Inferred",
+      "color": "#00ff00ff",
+      "stroke": {
+       "color": "#00ff00ff",
+       "width": 3.0,
+       "markers": {
+        "mark": "circle",
+        "size": 3.0,
+        "interval": 9.0
+       }
+      }
+     },
+     {
+      "value": "middle and late Quaternary Well Constrained",
+      "color": "#0000ffff",
+      "stroke": {
+       "color": "#0000ffff",
+       "width": 2.0,
+       "cap": "flat"
+      }
+     },
+     {
+      "value": "middle and late Quaternary Moderately Constrained",
+      "color": "#0000ffff",
+      "stroke": {
+       "color": "#0000ffff",
+       "width": 2.0,
+       "cap": "flat",
+       "dash": [
+        8.0,
+        6.0
+       ]
+      }
+     },
+     {
+      "value": "middle and late Quaternary Inferred",
+      "color": "#0e4eb5ff",
+      "stroke": {
+       "color": "#0e4eb5ff",
+       "width": 3.0,
+       "markers": {
+        "mark": "circle",
+        "size": 3.0,
+        "interval": 9.0
+       }
+      }
+     },
+     {
+      "value": "undifferentiated Quaternary Well Constrained",
+      "color": "#000000ff",
+      "stroke": {
+       "color": "#000000ff",
+       "width": 2.0,
+       "cap": "flat"
+      }
+     },
+     {
+      "value": "undifferentiated Quaternary Moderately Constrained",
+      "color": "#000000ff",
+      "stroke": {
+       "color": "#000000ff",
+       "width": 2.0,
+       "cap": "flat",
+       "dash": [
+        8.0,
+        6.0
+       ]
+      }
+     },
+     {
+      "value": "undifferentiated Quaternary Inferred",
+      "color": "#333333ff",
+      "stroke": {
+       "color": "#333333ff",
+       "width": 3.0,
+       "markers": {
+        "mark": "circle",
+        "size": 3.0,
+        "interval": 9.0
+       }
+      }
+     },
+     {
+      "value": "unspecified Well Constrained",
+      "color": "#ffff00ff",
+      "stroke": {
+       "color": "#ffff00ff",
+       "width": 2.0,
+       "cap": "flat"
+      }
+     },
+     {
+      "value": "unspecified Moderately Constrained",
+      "color": "#ffff00ff",
+      "stroke": {
+       "color": "#ffff00ff",
+       "width": 2.0,
+       "cap": "flat",
+       "dash": [
+        8.0,
+        6.0
+       ]
+      }
+     },
+     {
+      "value": "unspecified Inferred",
+      "color": "#ffff00ff",
+      "stroke": {
+       "color": "#ffff00ff",
+       "width": 5.33,
+       "markers": {
+        "mark": "circle",
+        "size": 5.33,
+        "interval": 15.99
+       }
+      }
+     },
+     {
+      "value": "class B Well Constrained",
+      "color": "#9c9c9cff",
+      "stroke": {
+       "color": "#9c9c9cff",
+       "width": 2.0,
+       "cap": "flat"
+      }
+     },
+     {
+      "value": "class B Moderately Constrained",
+      "color": "#9c9c9cff",
+      "stroke": {
+       "color": "#9c9c9cff",
+       "width": 2.0,
+       "cap": "flat",
+       "dash": [
+        8.0,
+        6.0
+       ]
+      }
+     },
+     {
+      "value": "class B Inferred",
+      "color": "#adadadff",
+      "stroke": {
+       "color": "#adadadff",
+       "width": 5.33,
+       "markers": {
+        "mark": "circle",
+        "size": 5.33,
+        "interval": 15.99
+       }
+      }
+     },
+     {
+      "value": "Late Quaternary Well Constrained",
+      "color": "#55ff00ff",
+      "stroke": {
+       "color": "#55ff00ff",
+       "width": 2.0,
+       "cap": "flat"
+      }
+     }
+    ]
+   },
+   "features": 112943,
+   "sha256": "4282a725054fa210259444810932e28b28f8f404116b8f49195b8ce64a2ca698"
+  }
+ ]
+}

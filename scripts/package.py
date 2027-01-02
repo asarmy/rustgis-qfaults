@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Checks the plugin as the registry will, and packages it.
 
-    python scripts/package.py                 # check, package into dist/
-    python scripts/package.py --tag v0.1.0    # also check the tag matches plugin.json's version
+    python scripts/package.py                    # check, package into dist/
+    python scripts/package.py --tag v0.1.0       # also check the tag matches plugin.json's version
+    python scripts/package.py --registry-check   # also run the registry's checks (Python 3.11+)
 
 It writes:
 
@@ -10,20 +11,21 @@ It writes:
                                   to a release
     dist/<id>.json                the registry entry to submit (registry/<id>.json)
 
-The manifest checks are those of the registry's own scripts/build.py, downloaded from
-opengeos/rustgis-plugins (--offline skips them).
+Nothing is downloaded unless --registry-check is given. It adds the manifest checks of the
+registry's own scripts/build.py, fetched from one reviewed commit of opengeos/rustgis-plugins and
+run only if its SHA-256 is the expected one.
 """
 
 from __future__ import annotations
 
 import argparse
 import hashlib
-import importlib.util
 import io
 import json
 import os
 import re
 import sys
+import types
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -31,7 +33,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PLUGIN = ROOT / "plugin"
 DIST = ROOT / "dist"
-BUILD_PY = "https://raw.githubusercontent.com/opengeos/rustgis-plugins/main/scripts/build.py"
+# The registry's checks as reviewed. To move to a newer one, read it, then change both lines.
+BUILD_PY = (
+    "https://raw.githubusercontent.com/opengeos/rustgis-plugins/"
+    "493818b3f4bb561c3e8d2ca22e05a660ef967c68/scripts/build.py"
+)
+BUILD_PY_SHA256 = "524744f66f05df9dbdde9637229002a4f84672c3f154272e0526fd60846d0d4e"
 # A fixed timestamp, so the same files make the same package (and SHA-256).
 ZIP_TIME = (2024, 1, 1, 0, 0, 0)
 # Left out of the package: caches and editor files.
@@ -42,24 +49,29 @@ PYTHON_RE = re.compile(r"^3\.\d+(\.\d+)?$")
 PLATFORMS = {"windows", "macos", "linux", "default"}
 
 
-def registry_checks():
+def registry_checks() -> types.ModuleType:
     """The registry's scripts/build.py, as a module.
 
     Returns:
-        The module, or None when it can't be downloaded.
+        The module.
+
+    Raises:
+        OSError: It can't be downloaded.
+        ValueError: It isn't the reviewed file, so it wasn't run.
     """
     path = DIST / ".registry-build.py"
-    try:
+    source = path.read_bytes() if path.is_file() else b""
+    if hashlib.sha256(source).hexdigest() != BUILD_PY_SHA256:
         with urllib.request.urlopen(BUILD_PY, timeout=30) as r:  # noqa: S310 - a fixed https address
-            DIST.mkdir(exist_ok=True)
-            path.write_bytes(r.read())
-    except OSError as e:
-        if not path.is_file():
-            print(f"warning: can't download the registry's checks ({e}); skipping them", file=sys.stderr)
-            return None
-    spec = importlib.util.spec_from_file_location("registry_build", path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+            source = r.read()
+        if hashlib.sha256(source).hexdigest() != BUILD_PY_SHA256:
+            raise ValueError("the registry's build.py isn't the reviewed file: it was not run")
+        DIST.mkdir(exist_ok=True)
+        path.write_bytes(source)
+    module = types.ModuleType("registry_build")
+    module.__file__ = str(path)
+    # The bytes just checked are what runs, not whatever the file holds by now.
+    exec(compile(source, str(path), "exec"), module.__dict__)  # noqa: S102
     return module
 
 
@@ -128,7 +140,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tag", help="a release tag (v1.2.3) that must match plugin.json's version")
     ap.add_argument("--url", help="where the package will be downloaded from (default: the GitHub release's asset)")
-    ap.add_argument("--offline", action="store_true", help="skip the registry's checks")
+    ap.add_argument("--registry-check", action="store_true", help="also run the registry's checks")
     args = ap.parse_args()
 
     manifest = json.loads((PLUGIN / "plugin.json").read_text(encoding="utf-8"))
@@ -139,7 +151,11 @@ def main() -> int:
     if args.tag and args.tag.removeprefix("v") != version:
         problems.append(f"the tag {args.tag} doesn't match plugin.json's version {version} (tag v{version})")
 
-    checks = None if args.offline else registry_checks()
+    try:
+        checks = registry_checks() if args.registry_check else None
+    except (OSError, ValueError) as e:
+        print(f"error: registry checks: {e}", file=sys.stderr)
+        return 1
     if checks:
         where = f"{plugin_id} {version}"
         checks.check_manifest(manifest, where)

@@ -47,6 +47,11 @@ and GitHub Actions.
 7. **No self-repairing schedule:** a disabled weekly job is re-enabled by hand. The plugin warns
    about an old last-check date.
 
+## Data guard
+
+A new version is refused if any layer has no features, or has lost more than 10% of them since
+the published version. Only the second can be overridden (`--allow-shrink`).
+
 ## Sources
 
 - FeatureServer (layers 5 onshore, 2 California offshore, 3 fault areas):

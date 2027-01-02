@@ -20,6 +20,8 @@ from pipeline.validate import validate
 
 LATEST_FILE = "latest.json"
 STATUS_FILE = "status.json"
+# A layer losing more than this share of its published features is taken to be a fault at USGS.
+MAX_LOSS_PERCENT = 10
 
 
 def content_hash(raw_dir: Path) -> str:
@@ -54,7 +56,29 @@ def write_json(path: Path, document: dict) -> None:
     os.replace(part, path)
 
 
-def update(*, raw_dir: Path, counts: dict[str, int], data_dir: Path, today: dt.date) -> str:
+def check_losses(*, counts: dict[str, int], published: Path) -> None:
+    """Raise if a layer has lost too many features since the version in `published`."""
+    dataset = json.loads((published / "dataset-v1.json").read_text())
+    lost = [
+        f"{entry['key']} has {counts[entry['key']]} features, published {entry['features']}"
+        for entry in dataset["layers"]
+        if (entry["features"] - counts[entry["key"]]) * 100 > entry["features"] * MAX_LOSS_PERCENT
+    ]
+    if lost:
+        raise ValueError(
+            f"more than {MAX_LOSS_PERCENT}% of a layer is gone: {'; '.join(lost)}. "
+            "If USGS really removed them, run again with --allow-shrink."
+        )
+
+
+def update(
+    *,
+    raw_dir: Path,
+    counts: dict[str, int],
+    data_dir: Path,
+    today: dt.date,
+    allow_shrink: bool = False,
+) -> str:
     """Publish the download as a new version if its content changed; record the check.
 
     Nothing is written unless everything succeeds.
@@ -69,6 +93,8 @@ def update(*, raw_dir: Path, counts: dict[str, int], data_dir: Path, today: dt.d
         Where the versions, `latest.json` and `status.json` are.
     today : datetime.date
         Date of the check.
+    allow_shrink : bool
+        Accept a layer that lost more than `MAX_LOSS_PERCENT` of its published features.
 
     Returns
     -------
@@ -81,6 +107,9 @@ def update(*, raw_dir: Path, counts: dict[str, int], data_dir: Path, today: dt.d
     if latest and latest["content_hash"] == fingerprint and (data_dir / latest["folder"]).is_dir():
         write_json(data_dir / STATUS_FILE, status)
         return f"No change since {latest['data_version']}: only the check was recorded."
+
+    if latest and not allow_shrink:
+        check_losses(counts=counts, published=data_dir / latest["folder"])
 
     version = f"{today.isoformat()}-{fingerprint[:8]}"
     folder = data_dir / version

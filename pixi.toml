@@ -14,7 +14,7 @@ pyproj = "*"
 
 [tasks]
 pipeline = "python -m pipeline"
-package = "python scripts/package.py --offline"
+package = "python scripts/package.py"
 smoke = "python scripts/smoke.py"
 
 # Needed only to work on the code.

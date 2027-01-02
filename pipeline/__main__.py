@@ -8,12 +8,13 @@ download (`download`, then `build`).
 Gotchas
 -------
 Only files on this computer are written: nothing is committed or pushed. `update-data` leaves
-`data/` untouched if the download, build or any check fails. `build` refuses a folder that
+`data/` untouched if the download, build or any check fails, including a layer losing more than
+10% of its features (`--allow-shrink` accepts that). `build` refuses a folder that
 already has files in it.
 
 Usage
 -----
-    pixi run pipeline update-data [--data-dir DIR]
+    pixi run pipeline update-data [--data-dir DIR] [--allow-shrink]
     pixi run pipeline download [--raw-dir DIR]
     pixi run pipeline build --version NAME [--raw-dir DIR] [--out-dir DIR]
 
@@ -45,13 +46,19 @@ def main(
     out_dir: Path | None = None,
     data_dir: Path = DATA_DIR,
     version: str = "",
+    allow_shrink: bool = False,
 ) -> str:
     """Run one command and return what to tell the user."""
     if command == "update-data":
         with tempfile.TemporaryDirectory() as temporary:
             counts = download_all(Path(temporary))
-            today = dt.date.today()
-            return update(raw_dir=Path(temporary), counts=counts, data_dir=data_dir, today=today)
+            return update(
+                raw_dir=Path(temporary),
+                counts=counts,
+                data_dir=data_dir,
+                today=dt.date.today(),
+                allow_shrink=allow_shrink,
+            )
     if command == "download":
         download_all(raw_dir)
         return str(raw_dir)
@@ -70,6 +77,9 @@ def cli(argv: list[str] | None = None) -> None:
     parser.add_argument("--out-dir", type=Path)
     parser.add_argument("--data-dir", type=Path, default=DATA_DIR)
     parser.add_argument("--version", default="")
+    parser.add_argument(
+        "--allow-shrink", action="store_true", help="accept a layer that lost over 10%%"
+    )
     args = parser.parse_args(argv)
     if args.command == "build" and not args.version:
         parser.error("build needs --version")

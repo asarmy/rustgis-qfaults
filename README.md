@@ -14,7 +14,7 @@ You need the RustGIS desktop app, version 0.14.0 or later, and an internet conne
 2. In a terminal, in the unzipped folder, build the plugin file:
 
    ```sh
-   python3 scripts/package.py --offline
+   python3 scripts/package.py
    ```
 
 3. In RustGIS, choose **Plugins › Install From File** and pick the `.rgplugin` file in `dist/`.
@@ -70,7 +70,8 @@ pixi run pipeline update-data
 ```
 
 It adds a new version folder only if the faults or their styling changed, and only if every check
-passes. Either way a successful check is recorded in `data/status.json`.
+passes. Either way a successful check is recorded in `data/status.json`. A layer that lost more
+than 10% of its features stops the update; if USGS really removed them, add `--allow-shrink`.
 
 - [Requirements and design rules](docs/requirements.md)
 - [Code style](docs/code-style.md)

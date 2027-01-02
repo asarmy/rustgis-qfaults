@@ -31,7 +31,6 @@ jobs:
       - name: Tests
         run: pixi run test
       - name: Package
-        # --offline: don't download and run another repository's script.
         run: pixi run package
       - name: Download rustgis-cli
         env:

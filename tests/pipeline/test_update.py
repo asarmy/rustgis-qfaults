@@ -11,7 +11,7 @@ import pytest
 
 from pipeline import build as build_module
 from pipeline.sources import LAYERS
-from pipeline.update import content_hash, update
+from pipeline.update import MAX_LOSS_PERCENT, content_hash, update
 from pipeline.validate import sha256
 
 FIXTURES = Path(__file__).resolve().parent.parent / "fixtures"
@@ -179,4 +179,54 @@ def test_an_unstyled_class_changes_nothing(published):
     before = snapshot(data)
     with pytest.raises(ValueError, match="Cretaceous"):
         update(raw_dir=raw, counts=counts, data_dir=data, today=NEXT_DAY)
+    assert snapshot(data) == before
+
+
+def keep_faults(raw: Path, counts: dict[str, int], number: int) -> None:
+    """Cut the downloaded faults to `number`, as if USGS reported that many."""
+    edit(raw / "faults.geojson", lambda d: d.update(features=d["features"][:number]))
+    counts["faults"] = number
+
+
+def largest_loss(count: int) -> int:
+    return count * MAX_LOSS_PERCENT // 100
+
+
+def test_a_large_loss_changes_nothing(published):
+    raw, counts, data = published
+    keep_faults(raw, counts, counts["faults"] - largest_loss(counts["faults"]) - 1)
+    before = snapshot(data)
+    with pytest.raises(ValueError, match="faults has .* --allow-shrink"):
+        update(raw_dir=raw, counts=counts, data_dir=data, today=NEXT_DAY)
+    assert snapshot(data) == before
+
+
+def test_a_small_loss_is_a_new_version(published):
+    raw, counts, data = published
+    first_folder = latest(data)["folder"]
+    keep_faults(raw, counts, counts["faults"] - largest_loss(counts["faults"]))
+    update(raw_dir=raw, counts=counts, data_dir=data, today=NEXT_DAY)
+    assert latest(data)["folder"] != first_folder
+
+
+def test_a_large_loss_can_be_allowed(published):
+    raw, counts, data = published
+    keep_faults(raw, counts, 1)
+    update(raw_dir=raw, counts=counts, data_dir=data, today=NEXT_DAY, allow_shrink=True)
+    assert latest(data)["folder"].startswith("2027-01-08")
+
+
+@pytest.mark.parametrize("allow_shrink", [False, True])
+def test_an_empty_layer_is_always_refused(published, allow_shrink):
+    raw, counts, data = published
+    keep_faults(raw, counts, 0)
+    before = snapshot(data)
+    with pytest.raises(ValueError):
+        update(
+            raw_dir=raw,
+            counts=counts,
+            data_dir=data,
+            today=NEXT_DAY,
+            allow_shrink=allow_shrink,
+        )
     assert snapshot(data) == before

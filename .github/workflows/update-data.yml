@@ -9,6 +9,10 @@ on:
         description: Rehearse the pull request on a test branch
         type: boolean
         default: false
+      allow_shrink:
+        description: Allow shrink (a layer that lost over 10% of its features)
+        type: boolean
+        default: false
 
 # One run at a time; a run under way is never cancelled.
 concurrency:
@@ -32,7 +36,9 @@ jobs:
           pixi-version: v0.87.0
           environments: pipeline
       - name: Download, validate and version the data
-        run: pixi run -e pipeline pipeline update-data
+        run: >-
+          pixi run -e pipeline pipeline update-data
+          ${{ inputs.allow_shrink && '--allow-shrink' || '' }}
       - name: Warn when the data grows large
         run: |
           size=$(du -sm data | cut -f1)
